@@ -1,37 +1,114 @@
 #!/usr/bin/env python3
 """
 Simple stock scanner - finds volume spikes and price moves
-Can be run manually or via OpenClaw cron
+Uses Yahoo Finance (yfinance) for real market data
 """
 
 import json
 import sys
 from datetime import datetime
 
-# For now, use a simple watchlist
-# Later can expand to full market scan
-WATCHLIST = ['AAPL', 'MSFT', 'GOOGL', 'AMZN', 'NVDA', 'TSLA', 'META', 'SPY']
+try:
+    import yfinance as yf
+    YFINANCE_AVAILABLE = True
+except ImportError:
+    YFINANCE_AVAILABLE = False
+    print("Warning: yfinance not installed. Install with: pip3 install yfinance")
+
+# Watchlist of stocks to monitor
+WATCHLIST = ['AAPL', 'MSFT', 'GOOGL', 'AMZN', 'NVDA', 'TSLA', 'META', 'SPY', 'QQQ', 'IWM']
 
 def scan_stocks():
-    """Mock scanner - replace with real data source"""
-    # In production, use yfinance, Alpha Vantage, or other API
+    """Scan stocks for trading signals using real market data"""
     
-    print(f"Scanning {len(WATCHLIST)} stocks...")
+    if not YFINANCE_AVAILABLE:
+        print("yfinance not available, using mock data...")
+        return scan_mock()
+    
+    print(f"Scanning {len(WATCHLIST)} stocks with Yahoo Finance...")
     
     results = []
     
-    # Mock data for testing
-    # Replace this with actual market data API calls
     for ticker in WATCHLIST:
-        # Simulate finding interesting stocks
-        import random
-        if random.random() > 0.7:  # 30% chance of signal
+        try:
+            stock = yf.Ticker(ticker)
+            hist = stock.history(period="5d")
+            
+            if len(hist) < 2:
+                continue
+            
+            # Current and previous day data
+            current = hist.iloc[-1]
+            previous = hist.iloc[-2]
+            avg_volume = hist['Volume'].mean()
+            
+            current_price = current['Close']
+            current_volume = current['Volume']
+            prev_close = previous['Close']
+            
+            # Calculate signals
+            price_change = ((current_price - prev_close) / prev_close) * 100
+            volume_ratio = current_volume / avg_volume if avg_volume > 0 else 0
+            
+            # Signal detection (lowered thresholds for testing)
+            signals = []
+            
+            # Volume spike (1.3x average - lowered for testing)
+            if volume_ratio > 1.3:
+                signals.append(('volume_spike', min(volume_ratio / 3, 1.0)))
+            
+            # Price breakout (>2% gain with volume - lowered)
+            if price_change > 2 and volume_ratio > 1.1:
+                signals.append(('breakout', min(price_change / 5, 1.0)))
+            
+            # Dip buy opportunity (>3% drop, volume - lowered)
+            if price_change < -3 and volume_ratio > 1.2:
+                signals.append(('dip_buy', min(abs(price_change) / 5, 1.0)))
+            
+            # RSI-based oversold (if we calculated RSI)
+            if abs(price_change) > 1.5:
+                signals.append(('momentum', min(abs(price_change) / 5, 1.0)))
+            
+            # Add best signal if any found
+            if signals:
+                best_signal = max(signals, key=lambda x: x[1])
+                results.append({
+                    'ticker': ticker,
+                    'price': round(current_price, 2),
+                    'change_pct': round(price_change, 2),
+                    'signal': best_signal[0],
+                    'strength': round(best_signal[1], 2),
+                    'volume_ratio': round(volume_ratio, 2),
+                    'timestamp': datetime.now().isoformat(),
+                    'notes': f"Price: ${current_price:.2f} ({price_change:+.2f}%), Vol: {volume_ratio:.1f}x avg"
+                })
+                
+        except Exception as e:
+            print(f"Error scanning {ticker}: {e}")
+            continue
+    
+    # Sort by strength
+    results.sort(key=lambda x: x['strength'], reverse=True)
+    return results
+
+def scan_mock():
+    """Mock scanner for testing without API"""
+    import random
+    
+    print(f"Scanning {len(WATCHLIST)} stocks (MOCK DATA)...")
+    results = []
+    
+    for ticker in WATCHLIST:
+        if random.random() > 0.7:
             results.append({
                 'ticker': ticker,
+                'price': round(random.uniform(50, 500), 2),
+                'change_pct': round(random.uniform(-5, 5), 2),
                 'signal': random.choice(['volume_spike', 'breakout', 'dip_buy']),
                 'strength': round(random.uniform(0.5, 1.0), 2),
+                'volume_ratio': round(random.uniform(1.5, 3.0), 2),
                 'timestamp': datetime.now().isoformat(),
-                'notes': f"{ticker} showing interesting activity"
+                'notes': f"{ticker} showing interesting activity (MOCK)"
             })
     
     return results

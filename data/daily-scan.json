@@ -1,21 +1,37 @@
 {
-  "scan_time": "2026-02-13T14:14:29.687133",
-  "stocks_scanned": 8,
-  "signals_found": 2,
+  "scan_time": "2026-02-13T14:37:36.871988",
+  "stocks_scanned": 10,
+  "signals_found": 3,
   "results": [
     {
       "ticker": "AAPL",
-      "signal": "volume_spike",
-      "strength": 0.92,
-      "timestamp": "2026-02-13T14:14:29.687080",
-      "notes": "AAPL showing interesting activity"
+      "price": 255.78,
+      "change_pct": -2.27,
+      "signal": "momentum",
+      "strength": 0.45,
+      "volume_ratio": 0.94,
+      "timestamp": "2026-02-13T14:37:34.857863",
+      "notes": "Price: $255.78 (-2.27%), Vol: 0.9x avg"
     },
     {
-      "ticker": "MSFT",
-      "signal": "volume_spike",
-      "strength": 0.84,
-      "timestamp": "2026-02-13T14:14:29.687089",
-      "notes": "MSFT showing interesting activity"
+      "ticker": "NVDA",
+      "price": 182.81,
+      "change_pct": -2.21,
+      "signal": "momentum",
+      "strength": 0.44,
+      "volume_ratio": 0.94,
+      "timestamp": "2026-02-13T14:37:35.779510",
+      "notes": "Price: $182.81 (-2.21%), Vol: 0.9x avg"
+    },
+    {
+      "ticker": "META",
+      "price": 639.77,
+      "change_pct": -1.55,
+      "signal": "momentum",
+      "strength": 0.31,
+      "volume_ratio": 0.92,
+      "timestamp": "2026-02-13T14:37:36.162867",
+      "notes": "Price: $639.77 (-1.55%), Vol: 0.9x avg"
     }
   ]
 }
