@@ -1,0 +1,22 @@
+{
+  "positions": [
+    {
+      "ticker": "AAPL",
+      "shares": 100,
+      "entry_price": 185.50,
+      "current_price": 188.75,
+      "pnl": 325.00
+    },
+    {
+      "ticker": "NVDA",
+      "shares": 50,
+      "entry_price": 625.00,
+      "current_price": 615.50,
+      "pnl": -475.00
+    }
+  ],
+  "cash": 49250.00,
+  "total_value": 99600.00,
+  "daily_pnl": -150.00,
+  "updated": "2026-02-13T14:20:00"
+}

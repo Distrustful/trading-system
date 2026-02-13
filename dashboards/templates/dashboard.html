@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Trading Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #1a1a1a; color: #fff; }
+        .header { border-bottom: 2px solid #333; padding-bottom: 10px; margin-bottom: 20px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .card { background: #2a2a2a; padding: 20px; border-radius: 8px; }
+        .card h2 { margin-top: 0; color: #4CAF50; }
+        .signal { background: #333; padding: 10px; margin: 10px 0; border-radius: 5px; border-left: 4px solid #4CAF50; }
+        .ticker { font-weight: bold; color: #4CAF50; }
+        .strength { float: right; color: #ff9800; }
+        .timestamp { font-size: 0.8em; color: #888; }
+        .nav { margin-bottom: 20px; }
+        .nav a { color: #4CAF50; text-decoration: none; margin-right: 20px; }
+        .nav a:hover { text-decoration: underline; }
+        .empty { color: #666; font-style: italic; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚀 Trading Dashboard</h1>
+        <div class="nav">
+            <a href="/">Overview</a>
+            <a href="/scanner">Scanner</a>
+        </div>
+    </div>
+    
+    <div class="grid">
+        <div class="card">
+            <h2>📊 Market Scanner</h2>
+            {% if scan and scan.results %}
+                <p class="timestamp">Last scan: {{ scan.scan_time }}</p>
+                <p>Signals found: {{ scan.signals_found }}</p>
+                {% for result in scan.results %}
+                <div class="signal">
+                    <span class="ticker">{{ result.ticker }}</span>
+                    <span class="strength">Strength: {{ result.strength }}</span>
+                    <br>
+                    <span>Signal: {{ result.signal }}</span>
+                    <br>
+                    <small>{{ result.notes }}</small>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="empty">No scan data yet. Run scanner to see results.</p>
+            {% endif %}
+        </div>
+        
+        <div class="card">
+            <h2>💼 Portfolio</h2>
+            {% if portfolio and portfolio.positions %}
+                {% for position in portfolio.positions %}
+                <div class="signal">
+                    <span class="ticker">{{ position.ticker }}</span>
+                    <span class="strength">P&L: {{ position.pnl }}%</span>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="empty">No positions tracked yet.</p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="card" style="margin-top: 20px;">
+        <h2>🔔 Recent Alerts</h2>
+        <p class="empty">Alert system coming soon...</p>
+    </div>
+</body>
+</html>

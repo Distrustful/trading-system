@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scanner Results - Trading Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #1a1a1a; color: #fff; }
+        .header { border-bottom: 2px solid #333; padding-bottom: 10px; margin-bottom: 20px; }
+        .nav { margin-bottom: 20px; }
+        .nav a { color: #4CAF50; text-decoration: none; margin-right: 20px; }
+        .nav a:hover { text-decoration: underline; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th { background: #333; padding: 12px; text-align: left; }
+        td { padding: 12px; border-bottom: 1px solid #333; }
+        tr:hover { background: #2a2a2a; }
+        .ticker { color: #4CAF50; font-weight: bold; }
+        .signal { color: #ff9800; }
+        .strength-high { color: #4CAF50; }
+        .strength-med { color: #ff9800; }
+        .strength-low { color: #f44336; }
+        .empty { color: #666; font-style: italic; text-align: center; padding: 40px; }
+        .refresh { float: right; color: #888; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📊 Scanner Results</h1>
+        <div class="nav">
+            <a href="/">← Back to Dashboard</a>
+        </div>
+    </div>
+    
+    {% if scan and scan.results %}
+        <div class="refresh">
+            Last updated: {{ scan.scan_time }} | 
+            Scanned: {{ scan.stocks_scanned }} stocks | 
+            Found: {{ scan.signals_found }} signals
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Ticker</th>
+                    <th>Signal</th>
+                    <th>Strength</th>
+                    <th>Notes</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for result in scan.results %}
+                <tr>
+                    <td class="ticker">{{ result.ticker }}</td>
+                    <td class="signal">{{ result.signal }}</td>
+                    <td class="{% if result.strength > 0.8 %}strength-high{% elif result.strength > 0.6 %}strength-med{% else %}strength-low{% endif %}">
+                        {{ "%.0f"|format(result.strength * 100) }}%
+                    </td>
+                    <td>{{ result.notes }}</td>
+                    <td>{{ result.timestamp }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="empty">No scanner data available yet.<br>Run the market scanner to see results here.</p>
+    {% endif %}
+</body>
+</html>

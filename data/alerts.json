@@ -1,0 +1,16 @@
+{
+  "alerts": [
+    {
+      "ticker": "TSLA",
+      "type": "price",
+      "condition": "above $190",
+      "created": "2026-02-13T08:00:00"
+    },
+    {
+      "ticker": "SPY",
+      "type": "volume",
+      "condition": "spike > 2x avg",
+      "created": "2026-02-13T09:30:00"
+    }
+  ]
+}

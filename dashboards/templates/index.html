@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Trading Dashboard</h1>
+            <div class="header-info">
+                <span id="market-status">Market Status: Loading...</span>
+                <span id="last-update">Last Update: --</span>
+            </div>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- Scanner Results -->
+            <div class="card">
+                <h2>📊 Scanner Results</h2>
+                <button onclick="runScanner()" class="btn-primary">Run Scanner Now</button>
+                <div id="scanner-results" class="results-container">
+                    <p>Loading scanner data...</p>
+                </div>
+            </div>
+
+            <!-- Portfolio -->
+            <div class="card">
+                <h2>💼 Portfolio</h2>
+                <div id="portfolio-summary">
+                    <div class="metric">
+                        <label>Total Value:</label>
+                        <span id="total-value">$0</span>
+                    </div>
+                    <div class="metric">
+                        <label>Cash:</label>
+                        <span id="cash-balance">$0</span>
+                    </div>
+                    <div class="metric">
+                        <label>P&L Today:</label>
+                        <span id="daily-pnl" class="pnl">$0</span>
+                    </div>
+                </div>
+                <div id="positions-list" class="positions-container">
+                    <p>No positions</p>
+                </div>
+            </div>
+
+            <!-- Alerts -->
+            <div class="card">
+                <h2>🔔 Active Alerts</h2>
+                <div id="alerts-list" class="alerts-container">
+                    <p>No active alerts</p>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card">
+                <h2>⚡ Quick Actions</h2>
+                <div class="quick-actions">
+                    <input type="text" id="ticker-input" placeholder="Enter ticker..." />
+                    <button onclick="addToWatchlist()" class="btn-secondary">Add to Watchlist</button>
+                    <button onclick="researchStock()" class="btn-secondary">Research Stock</button>
+                </div>
+                <div id="watchlist" class="watchlist">
+                    <h3>Watchlist</h3>
+                    <div id="watchlist-items">
+                        <p>Empty watchlist</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status Messages -->
+        <div id="status-message" class="status-message"></div>
+    </div>
+
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
