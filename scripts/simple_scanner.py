@@ -16,12 +16,21 @@ except ImportError:
     print("Warning: yfinance not installed. Install with: pip3 install yfinance")
 
 # Watchlist of stocks to monitor
-# Mix of: Big tech, trending/meme stocks, ETFs, crypto-adjacent
+# Mix of: Big tech, trending/meme stocks, ETFs, crypto-adjacent, EVs, energy
 WATCHLIST = [
     # Big Tech
     'AAPL', 'MSFT', 'GOOGL', 'AMZN', 'NVDA', 'META', 'TSLA', 'NFLX',
     # Trending/Meme/Momentum
     'GME', 'AMC', 'PLTR', 'COIN', 'HOOD', 'SOFI', 'RIOT', 'MARA',
+    # Top Movers (Research Agent Findings)
+    'RIVN',  # +26.6% - EV leader
+    'CLF',   # #1 on StockTwits - steel drama
+    'RIG',   # Oil services acquisition
+    'MGA',   # +18.9% - auto parts
+    'FSLY',  # +13.8% - cloud bounce
+    'CELH',  # Functional beverages
+    'DKNG',  # Online gambling
+    'PINS',  # Social media (down big)
     # Semis/AI
     'AMD', 'AVGO', 'INTC', 'ARM',
     # Crypto/Blockchain

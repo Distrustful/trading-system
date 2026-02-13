@@ -1,7 +1,7 @@
 {
-  "scan_time": "2026-02-13T14:54:10.752504",
-  "stocks_scanned": 27,
-  "signals_found": 15,
+  "scan_time": "2026-02-13T15:03:40.724861",
+  "stocks_scanned": 35,
+  "signals_found": 22,
   "results": [
     {
       "ticker": "COIN",
@@ -10,7 +10,7 @@
       "signal": "breakout",
       "strength": 1.0,
       "volume_ratio": 1.87,
-      "timestamp": "2026-02-13T14:54:07.624175",
+      "timestamp": "2026-02-13T15:03:33.506993",
       "notes": "Price: $164.32 (+16.46%), Vol: 1.9x avg"
     },
     {
@@ -19,8 +19,8 @@
       "change_pct": 6.82,
       "signal": "momentum",
       "strength": 1.0,
-      "volume_ratio": 0.84,
-      "timestamp": "2026-02-13T14:54:07.819030",
+      "volume_ratio": 0.85,
+      "timestamp": "2026-02-13T15:03:33.704506",
       "notes": "Price: $75.97 (+6.82%), Vol: 0.8x avg"
     },
     {
@@ -29,8 +29,8 @@
       "change_pct": 7.18,
       "signal": "momentum",
       "strength": 1.0,
-      "volume_ratio": 1.07,
-      "timestamp": "2026-02-13T14:54:08.214691",
+      "volume_ratio": 1.08,
+      "timestamp": "2026-02-13T15:03:34.178440",
       "notes": "Price: $15.22 (+7.18%), Vol: 1.1x avg"
     },
     {
@@ -40,8 +40,68 @@
       "signal": "momentum",
       "strength": 1.0,
       "volume_ratio": 1.0,
-      "timestamp": "2026-02-13T14:54:08.410308",
+      "timestamp": "2026-02-13T15:03:34.371554",
       "notes": "Price: $7.92 (+9.24%), Vol: 1.0x avg"
+    },
+    {
+      "ticker": "RIVN",
+      "price": 17.73,
+      "change_pct": 26.64,
+      "signal": "breakout",
+      "strength": 1.0,
+      "volume_ratio": 2.43,
+      "timestamp": "2026-02-13T15:03:34.906243",
+      "notes": "Price: $17.73 (+26.64%), Vol: 2.4x avg"
+    },
+    {
+      "ticker": "RIG",
+      "price": 6.54,
+      "change_pct": 8.46,
+      "signal": "momentum",
+      "strength": 1.0,
+      "volume_ratio": 0.77,
+      "timestamp": "2026-02-13T15:03:36.009635",
+      "notes": "Price: $6.54 (+8.46%), Vol: 0.8x avg"
+    },
+    {
+      "ticker": "MGA",
+      "price": 68.73,
+      "change_pct": 18.87,
+      "signal": "breakout",
+      "strength": 1.0,
+      "volume_ratio": 2.44,
+      "timestamp": "2026-02-13T15:03:36.552121",
+      "notes": "Price: $68.73 (+18.87%), Vol: 2.4x avg"
+    },
+    {
+      "ticker": "FSLY",
+      "price": 18.26,
+      "change_pct": 13.84,
+      "signal": "breakout",
+      "strength": 1.0,
+      "volume_ratio": 1.4,
+      "timestamp": "2026-02-13T15:03:37.016844",
+      "notes": "Price: $18.26 (+13.84%), Vol: 1.4x avg"
+    },
+    {
+      "ticker": "DKNG",
+      "price": 21.76,
+      "change_pct": -13.51,
+      "signal": "dip_buy",
+      "strength": 1.0,
+      "volume_ratio": 2.4,
+      "timestamp": "2026-02-13T15:03:38.000533",
+      "notes": "Price: $21.76 (-13.51%), Vol: 2.4x avg"
+    },
+    {
+      "ticker": "PINS",
+      "price": 15.42,
+      "change_pct": -16.83,
+      "signal": "dip_buy",
+      "strength": 1.0,
+      "volume_ratio": 2.36,
+      "timestamp": "2026-02-13T15:03:38.440902",
+      "notes": "Price: $15.42 (-16.83%), Vol: 2.4x avg"
     },
     {
       "ticker": "MSTR",
@@ -50,7 +110,7 @@
       "signal": "momentum",
       "strength": 1.0,
       "volume_ratio": 0.93,
-      "timestamp": "2026-02-13T14:54:09.464322",
+      "timestamp": "2026-02-13T15:03:39.496527",
       "notes": "Price: $133.88 (+8.85%), Vol: 0.9x avg"
     },
     {
@@ -59,8 +119,8 @@
       "change_pct": 6.82,
       "signal": "momentum",
       "strength": 1.0,
-      "volume_ratio": 0.84,
-      "timestamp": "2026-02-13T14:54:09.622020",
+      "volume_ratio": 0.85,
+      "timestamp": "2026-02-13T15:03:39.661830",
       "notes": "Price: $75.97 (+6.82%), Vol: 0.8x avg"
     },
     {
@@ -70,8 +130,18 @@
       "signal": "breakout",
       "strength": 1.0,
       "volume_ratio": 1.87,
-      "timestamp": "2026-02-13T14:54:09.783737",
+      "timestamp": "2026-02-13T15:03:39.821503",
       "notes": "Price: $164.32 (+16.46%), Vol: 1.9x avg"
+    },
+    {
+      "ticker": "CLF",
+      "price": 10.38,
+      "change_pct": -3.53,
+      "signal": "momentum",
+      "strength": 0.71,
+      "volume_ratio": 0.93,
+      "timestamp": "2026-02-13T15:03:35.454532",
+      "notes": "Price: $10.38 (-3.53%), Vol: 0.9x avg"
     },
     {
       "ticker": "ARKK",
@@ -79,8 +149,8 @@
       "change_pct": 2.63,
       "signal": "breakout",
       "strength": 0.53,
-      "volume_ratio": 1.18,
-      "timestamp": "2026-02-13T14:54:10.752363",
+      "volume_ratio": 1.23,
+      "timestamp": "2026-02-13T15:03:40.724725",
       "notes": "Price: $70.25 (+2.63%), Vol: 1.2x avg"
     },
     {
@@ -90,7 +160,7 @@
       "signal": "momentum",
       "strength": 0.51,
       "volume_ratio": 0.73,
-      "timestamp": "2026-02-13T14:54:09.267404",
+      "timestamp": "2026-02-13T15:03:39.298615",
       "notes": "Price: $125.28 (+2.53%), Vol: 0.7x avg"
     },
     {
@@ -99,9 +169,9 @@
       "change_pct": -2.27,
       "signal": "momentum",
       "strength": 0.45,
-      "volume_ratio": 0.94,
-      "timestamp": "2026-02-13T14:54:05.337430",
-      "notes": "Price: $255.78 (-2.27%), Vol: 0.9x avg"
+      "volume_ratio": 1.05,
+      "timestamp": "2026-02-13T15:03:30.971333",
+      "notes": "Price: $255.78 (-2.27%), Vol: 1.0x avg"
     },
     {
       "ticker": "NVDA",
@@ -109,9 +179,9 @@
       "change_pct": -2.21,
       "signal": "momentum",
       "strength": 0.44,
-      "volume_ratio": 0.94,
-      "timestamp": "2026-02-13T14:54:06.171132",
-      "notes": "Price: $182.81 (-2.21%), Vol: 0.9x avg"
+      "volume_ratio": 0.97,
+      "timestamp": "2026-02-13T15:03:31.900553",
+      "notes": "Price: $182.81 (-2.21%), Vol: 1.0x avg"
     },
     {
       "ticker": "AVGO",
@@ -119,9 +189,9 @@
       "change_pct": -1.81,
       "signal": "momentum",
       "strength": 0.36,
-      "volume_ratio": 0.81,
-      "timestamp": "2026-02-13T14:54:08.815397",
-      "notes": "Price: $325.17 (-1.81%), Vol: 0.8x avg"
+      "volume_ratio": 0.86,
+      "timestamp": "2026-02-13T15:03:38.858699",
+      "notes": "Price: $325.17 (-1.81%), Vol: 0.9x avg"
     },
     {
       "ticker": "PLTR",
@@ -130,7 +200,7 @@
       "signal": "momentum",
       "strength": 0.35,
       "volume_ratio": 0.8,
-      "timestamp": "2026-02-13T14:54:07.375936",
+      "timestamp": "2026-02-13T15:03:33.273449",
       "notes": "Price: $131.41 (+1.77%), Vol: 0.8x avg"
     },
     {
@@ -140,7 +210,7 @@
       "signal": "momentum",
       "strength": 0.32,
       "volume_ratio": 0.76,
-      "timestamp": "2026-02-13T14:54:08.019233",
+      "timestamp": "2026-02-13T15:03:33.973414",
       "notes": "Price: $19.61 (+1.61%), Vol: 0.8x avg"
     },
     {
@@ -150,7 +220,7 @@
       "signal": "momentum",
       "strength": 0.31,
       "volume_ratio": 0.92,
-      "timestamp": "2026-02-13T14:54:06.376108",
+      "timestamp": "2026-02-13T15:03:32.100834",
       "notes": "Price: $639.77 (-1.55%), Vol: 0.9x avg"
     }
   ]
