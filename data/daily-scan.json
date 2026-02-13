@@ -1,8 +1,98 @@
 {
-  "scan_time": "2026-02-13T14:37:36.871988",
-  "stocks_scanned": 10,
-  "signals_found": 3,
+  "scan_time": "2026-02-13T14:54:10.752504",
+  "stocks_scanned": 27,
+  "signals_found": 15,
   "results": [
+    {
+      "ticker": "COIN",
+      "price": 164.32,
+      "change_pct": 16.46,
+      "signal": "breakout",
+      "strength": 1.0,
+      "volume_ratio": 1.87,
+      "timestamp": "2026-02-13T14:54:07.624175",
+      "notes": "Price: $164.32 (+16.46%), Vol: 1.9x avg"
+    },
+    {
+      "ticker": "HOOD",
+      "price": 75.97,
+      "change_pct": 6.82,
+      "signal": "momentum",
+      "strength": 1.0,
+      "volume_ratio": 0.84,
+      "timestamp": "2026-02-13T14:54:07.819030",
+      "notes": "Price: $75.97 (+6.82%), Vol: 0.8x avg"
+    },
+    {
+      "ticker": "RIOT",
+      "price": 15.22,
+      "change_pct": 7.18,
+      "signal": "momentum",
+      "strength": 1.0,
+      "volume_ratio": 1.07,
+      "timestamp": "2026-02-13T14:54:08.214691",
+      "notes": "Price: $15.22 (+7.18%), Vol: 1.1x avg"
+    },
+    {
+      "ticker": "MARA",
+      "price": 7.92,
+      "change_pct": 9.24,
+      "signal": "momentum",
+      "strength": 1.0,
+      "volume_ratio": 1.0,
+      "timestamp": "2026-02-13T14:54:08.410308",
+      "notes": "Price: $7.92 (+9.24%), Vol: 1.0x avg"
+    },
+    {
+      "ticker": "MSTR",
+      "price": 133.88,
+      "change_pct": 8.85,
+      "signal": "momentum",
+      "strength": 1.0,
+      "volume_ratio": 0.93,
+      "timestamp": "2026-02-13T14:54:09.464322",
+      "notes": "Price: $133.88 (+8.85%), Vol: 0.9x avg"
+    },
+    {
+      "ticker": "HOOD",
+      "price": 75.97,
+      "change_pct": 6.82,
+      "signal": "momentum",
+      "strength": 1.0,
+      "volume_ratio": 0.84,
+      "timestamp": "2026-02-13T14:54:09.622020",
+      "notes": "Price: $75.97 (+6.82%), Vol: 0.8x avg"
+    },
+    {
+      "ticker": "COIN",
+      "price": 164.32,
+      "change_pct": 16.46,
+      "signal": "breakout",
+      "strength": 1.0,
+      "volume_ratio": 1.87,
+      "timestamp": "2026-02-13T14:54:09.783737",
+      "notes": "Price: $164.32 (+16.46%), Vol: 1.9x avg"
+    },
+    {
+      "ticker": "ARKK",
+      "price": 70.25,
+      "change_pct": 2.63,
+      "signal": "breakout",
+      "strength": 0.53,
+      "volume_ratio": 1.18,
+      "timestamp": "2026-02-13T14:54:10.752363",
+      "notes": "Price: $70.25 (+2.63%), Vol: 1.2x avg"
+    },
+    {
+      "ticker": "ARM",
+      "price": 125.28,
+      "change_pct": 2.53,
+      "signal": "momentum",
+      "strength": 0.51,
+      "volume_ratio": 0.73,
+      "timestamp": "2026-02-13T14:54:09.267404",
+      "notes": "Price: $125.28 (+2.53%), Vol: 0.7x avg"
+    },
     {
       "ticker": "AAPL",
       "price": 255.78,
@@ -10,7 +100,7 @@
       "signal": "momentum",
       "strength": 0.45,
       "volume_ratio": 0.94,
-      "timestamp": "2026-02-13T14:37:34.857863",
+      "timestamp": "2026-02-13T14:54:05.337430",
       "notes": "Price: $255.78 (-2.27%), Vol: 0.9x avg"
     },
     {
@@ -20,8 +110,38 @@
       "signal": "momentum",
       "strength": 0.44,
       "volume_ratio": 0.94,
-      "timestamp": "2026-02-13T14:37:35.779510",
+      "timestamp": "2026-02-13T14:54:06.171132",
       "notes": "Price: $182.81 (-2.21%), Vol: 0.9x avg"
+    },
+    {
+      "ticker": "AVGO",
+      "price": 325.17,
+      "change_pct": -1.81,
+      "signal": "momentum",
+      "strength": 0.36,
+      "volume_ratio": 0.81,
+      "timestamp": "2026-02-13T14:54:08.815397",
+      "notes": "Price: $325.17 (-1.81%), Vol: 0.8x avg"
+    },
+    {
+      "ticker": "PLTR",
+      "price": 131.41,
+      "change_pct": 1.77,
+      "signal": "momentum",
+      "strength": 0.35,
+      "volume_ratio": 0.8,
+      "timestamp": "2026-02-13T14:54:07.375936",
+      "notes": "Price: $131.41 (+1.77%), Vol: 0.8x avg"
+    },
+    {
+      "ticker": "SOFI",
+      "price": 19.61,
+      "change_pct": 1.61,
+      "signal": "momentum",
+      "strength": 0.32,
+      "volume_ratio": 0.76,
+      "timestamp": "2026-02-13T14:54:08.019233",
+      "notes": "Price: $19.61 (+1.61%), Vol: 0.8x avg"
     },
     {
       "ticker": "META",
@@ -30,7 +150,7 @@
       "signal": "momentum",
       "strength": 0.31,
       "volume_ratio": 0.92,
-      "timestamp": "2026-02-13T14:37:36.162867",
+      "timestamp": "2026-02-13T14:54:06.376108",
       "notes": "Price: $639.77 (-1.55%), Vol: 0.9x avg"
     }
   ]

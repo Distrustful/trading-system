@@ -16,7 +16,19 @@ except ImportError:
     print("Warning: yfinance not installed. Install with: pip3 install yfinance")
 
 # Watchlist of stocks to monitor
-WATCHLIST = ['AAPL', 'MSFT', 'GOOGL', 'AMZN', 'NVDA', 'TSLA', 'META', 'SPY', 'QQQ', 'IWM']
+# Mix of: Big tech, trending/meme stocks, ETFs, crypto-adjacent
+WATCHLIST = [
+    # Big Tech
+    'AAPL', 'MSFT', 'GOOGL', 'AMZN', 'NVDA', 'META', 'TSLA', 'NFLX',
+    # Trending/Meme/Momentum
+    'GME', 'AMC', 'PLTR', 'COIN', 'HOOD', 'SOFI', 'RIOT', 'MARA',
+    # Semis/AI
+    'AMD', 'AVGO', 'INTC', 'ARM',
+    # Crypto/Blockchain
+    'MSTR', 'HOOD', 'COIN',
+    # ETFs
+    'SPY', 'QQQ', 'IWM', 'ARKK'
+]
 
 def scan_stocks():
     """Scan stocks for trading signals using real market data"""
@@ -115,7 +127,9 @@ def scan_mock():
 
 def save_results(results):
     """Save scan results to JSON"""
-    output_file = 'trading-system/data/daily-scan.json'
+    import os
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    output_file = os.path.join(script_dir, '..', 'data', 'daily-scan.json')
     
     with open(output_file, 'w') as f:
         json.dump({
